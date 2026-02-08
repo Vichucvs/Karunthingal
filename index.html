@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Question ❤️</title>
+
+<style>
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to right, #ff758c, #ff7eb3);
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        padding: 10px;
+    }
+
+    .box {
+        text-align: center;
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        position: relative;
+        width: 100%;
+        max-width: 420px;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-size: 22px;
+    }
+
+    #message {
+        font-size: 18px;
+        color: #dc3545;
+        margin-bottom: 15px;
+        min-height: 28px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 120px;
+    }
+
+    button {
+        padding: 14px 22px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+        width: 140px;
+    }
+
+    #yes {
+        background-color: #28a745;
+        color: white;
+    }
+
+    #no {
+        background-color: #dc3545;
+        color: white;
+        position: absolute;
+        right: 0;
+        bottom: 0;
+    }
+
+    @media (max-width: 480px) {
+        h1 { font-size: 20px; }
+        button { width: 130px; font-size: 16px; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box">
+    <h1>Will you be my PARTNER for lifetime?</h1>
+    <div id="message"></div>
+
+    <div class="buttons">
+        <button id="yes" onclick="yesClicked()">YES ❤️</button>
+        <button id="no" onclick="noClicked()">NO 😜</button>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const message = document.getElementById("message");
+    const music = document.getElementById("bgMusic");
+
+    let noCount = 0;
+    let musicStarted = false;
+
+    const noMessages = [
+        "Seriously??",
+        "Think again",
+        "No way",
+        "Pleaseeeeee click yes 🥺",
+        "I have written something important, for the sake of that, please click yesssss 🥹"
+    ];
+
+    function startMusic() {
+        if (!musicStarted) {
+            music.play().catch(()=>{});
+            musicStarted = true;
+        }
+    }
+
+    function noClicked() {
+        startMusic();
+
+        if (noCount < noMessages.length) {
+            message.innerText = noMessages[noCount];
+            noCount++;
+        }
+    }
+
+    function moveNoButton() {
+        const box = document.querySelector(".box");
+        const boxRect = box.getBoundingClientRect();
+
+        const x = Math.random() * (boxRect.width - 140);
+        const y = Math.random() * (boxRect.height - 60);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", () => {
+        if (noCount >= noMessages.length) {
+            moveNoButton();
+        }
+    });
+
+    function yesClicked() {
+        startMusic();
+        document.body.innerHTML = `
+            <div style="
+                color:white;
+                font-size:22px;
+                text-align:center;
+                max-width:700px;
+                line-height:1.6;
+                padding:40px;">
+                
+                All that glitters is not gold, yes you are right.<br>
+                But I am sure about one thing, I am not a lifeless blade to hurt you anymore.<br><br>
+
+                I don't promise perfection, but I promise honesty, loyalty and a love that never gives up.<br><br>
+
+                Love you 💖💞💘 q t π
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
